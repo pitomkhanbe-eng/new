@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON ÉLARA — Luxury Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1a1a1a;
+    --charcoal-mid: #2c2c2c;
+    --charcoal-light: #3d3d3d;
+    --emerald: #1f6b4e;
+    --emerald-light: #2d9e74;
+    --emerald-pale: #e8f4ef;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --white: #fafaf8;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--emerald-light);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--emerald-light);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    transition: background 0.5s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(31,107,78,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--emerald-light); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--emerald-light);
+    transition: width 0.4s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { opacity: 1; color: var(--emerald-light); }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== BIRD ===== */
+  #bird {
+    position: fixed;
+    z-index: 9990;
+    pointer-events: none;
+    width: 60px; height: 60px;
+    transition: transform 0.1s linear;
+    filter: drop-shadow(0 4px 12px rgba(45,158,116,0.5));
+  }
+  #bird svg { width: 100%; height: 100%; }
+  .bird-speech {
+    position: fixed;
+    z-index: 9989;
+    pointer-events: none;
+    background: rgba(26,26,26,0.92);
+    border: 1px solid rgba(45,158,116,0.5);
+    padding: 8px 14px;
+    font-size: 0.62rem; letter-spacing: 1.5px;
+    color: var(--emerald-light);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.4s;
+    backdrop-filter: blur(8px);
+  }
+  .bird-speech.show { opacity: 1; }
+
+  /* ===== HOME PAGE ===== */
+  #home { position: relative; overflow: hidden; }
+
+  /* HERO - full screen cinematic */
+  .hero-section {
+    position: relative; height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-overlay-gradient {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      radial-gradient(ellipse at 25% 60%, rgba(31,107,78,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 20%, rgba(45,158,116,0.12) 0%, transparent 45%),
+      linear-gradient(160deg, #050d08 0%, #0f1a0f 30%, #1a1a1a 70%, #0a1a10 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 2;
+    background-image:
+      linear-gradient(rgba(45,158,116,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,158,116,0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    from { background-position: 0 0; }
+    to { background-position: 80px 80px; }
+  }
+  .hero-content {
+    position: relative; z-index: 5;
+    padding: 0 10%; padding-top: 100px;
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-tag {
+    font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--emerald-light); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 0; height: 1px; background: var(--emerald-light);
+    animation: lineGrow 0.8s 0.8s ease forwards;
+  }
+  @keyframes lineGrow { to { width: 40px; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* Massive split-letter title */
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 11vw, 13rem);
+    font-weight: 300;
+    line-height: 0.88;
+    letter-spacing: -4px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .hero-title .line {
+    display: block; overflow: hidden;
+  }
+  .hero-title .line span {
+    display: block;
+    transform: translateY(110%);
+    animation: slideUp 1s ease forwards;
+  }
+  .hero-title .line:nth-child(1) span { animation-delay: 0.5s; }
+  .hero-title .line:nth-child(2) span { animation-delay: 0.75s; }
+  .hero-title .line:nth-child(3) span { animation-delay: 1s; }
+  @keyframes slideUp {
+    to { transform: translateY(0); }
+  }
+  .hero-title em { font-style: italic; color: var(--emerald-light); }
+  .hero-title .outline-text {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+    color: transparent;
+  }
+
+  .hero-subtitle {
+    max-width: 420px;
+    font-size: 0.8rem; letter-spacing: 1.5px;
+    line-height: 2.2; color: rgba(255,255,255,0.5);
+    margin-bottom: 56px;
+    opacity: 0; animation: fadeUp 0.8s 1.3s ease forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 1.5s ease forwards;
+  }
+
+  /* Floating orbs */
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; z-index: 3;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    right: -100px; top: -100px;
+    background: radial-gradient(circle, rgba(31,107,78,0.12) 0%, transparent 70%);
+    animation: orbPulse 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    left: 30%; bottom: -80px;
+    background: radial-gradient(circle, rgba(45,158,116,0.08) 0%, transparent 70%);
+    animation: orbPulse 6s ease-in-out 2s infinite;
+  }
+  @keyframes orbPulse {
+    0%,100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  /* Big background letter */
+  .hero-bg-letter {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40vw; font-weight: 300;
+    color: rgba(31,107,78,0.04);
+    line-height: 1; z-index: 2;
+    pointer-events: none; user-select: none;
+    animation: letterFloat 10s ease-in-out infinite;
+  }
+  @keyframes letterFloat {
+    0%,100% { transform: translateY(-50%) rotate(-3deg); }
+    50% { transform: translateY(-52%) rotate(3deg); }
+  }
+
+  /* Side vertical text */
+  .hero-side-text {
+    position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: 0.55rem; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.2); z-index: 5;
+    animation: fadeIn 1s 2s ease forwards; opacity: 0;
+  }
+  .hero-scroll-line {
+    position: absolute; bottom: 50px; left: 10%;
+    display: flex; align-items: center; gap: 20px;
+    font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); z-index: 5;
+    animation: fadeIn 1s 2s ease forwards; opacity: 0;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    display: block; width: 80px; height: 1px;
+    background: linear-gradient(to right, rgba(255,255,255,0.35), transparent);
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { width: 80px; opacity: 0.4; }
+    50% { width: 120px; opacity: 1; }
+  }
+
+  /* Floating stats */
+  .hero-stat-float {
+    position: absolute; right: 10%; bottom: 15%; z-index: 5;
+    display: flex; flex-direction: column; gap: 0;
+    opacity: 0; animation: fadeUp 0.8s 1.8s ease forwards;
+  }
+  .hero-stat-item {
+    padding: 20px 28px;
+    border: 1px solid rgba(45,158,116,0.2);
+    background: rgba(10,20,14,0.6);
+    backdrop-filter: blur(12px);
+    margin-bottom: 2px;
+  }
+  .hero-stat-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--emerald-light);
+    line-height: 1;
+  }
+  .hero-stat-item .lbl {
+    font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-top: 4px;
+  }
+
+  /* ---- SCROLL REVEAL SECTION ---- */
+  .reveal-section {
+    position: relative;
+    padding: 160px 10%;
+    overflow: hidden;
+  }
+  .reveal-el {
+    opacity: 0; transform: translateY(60px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-el.visible { opacity: 1; transform: translateY(0); }
+  .reveal-el.delay-1 { transition-delay: 0.15s; }
+  .reveal-el.delay-2 { transition-delay: 0.3s; }
+  .reveal-el.delay-3 { transition-delay: 0.45s; }
+  .reveal-el.delay-4 { transition-delay: 0.6s; }
+
+  /* ---- HORIZONTAL SCROLL STRIP ---- */
+  .h-scroll-strip {
+    padding: 0 0 80px;
+    overflow: hidden;
+  }
+  .h-scroll-track {
+    display: flex; gap: 3px;
+    animation: hScroll 0s linear; /* controlled by JS parallax */
+  }
+  .h-card {
+    flex: 0 0 340px; height: 480px;
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .h-card-bg { position: absolute; inset: 0; transition: transform 0.6s ease; }
+  .h-card:hover .h-card-bg { transform: scale(1.07); }
+  .h-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%); }
+  .h-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 24px; }
+  .h-card-tag { font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 6px; }
+  .h-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 4px; }
+  .h-card-price { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+  .h-card-btn {
+    position: absolute; top: 16px; right: 16px;
+    width: 42px; height: 42px;
+    background: var(--emerald);
+    border: none; color: white; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    opacity: 0; transform: scale(0.7);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .h-card:hover .h-card-btn { opacity: 1; transform: scale(1); }
+
+  /* ---- PARALLAX STRIP ---- */
+  .parallax-strip {
+    height: 500px; position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .parallax-bg {
+    position: absolute; inset: -100px;
+    background: linear-gradient(145deg, #091409 0%, #1a2d1f 40%, #0a1a0a 100%);
+    will-change: transform;
+  }
+  .parallax-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20%;
+  }
+  .parallax-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.3; color: rgba(255,255,255,0.9);
+  }
+  .parallax-quote em { color: var(--emerald-light); }
+  .parallax-author {
+    margin-top: 24px; font-size: 0.65rem;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ---- BIG NUMBER SECTION ---- */
+  .numbers-section {
+    background: var(--charcoal-mid);
+    padding: 120px 10%;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  }
+  .number-block {
+    padding: 60px 40px; border-right: 1px solid rgba(31,107,78,0.15);
+    text-align: center;
+  }
+  .number-block:last-child { border-right: none; }
+  .number-block .big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 6vw, 7rem); font-weight: 300;
+    color: var(--emerald-light); line-height: 1;
+    display: block;
+  }
+  .number-block .big-num-label {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 16px; display: block;
+  }
+
+  /* Featured Strip */
+  .featured-strip {
+    background: var(--charcoal);
+    padding: 120px 10%;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 18px 42px;
+    background: var(--emerald);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 4px; text-transform: uppercase;
+    border: none; cursor: none;
+    transition: background 0.3s, gap 0.3s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--emerald-light); gap: 24px; }
+  .btn-primary .arrow { font-size: 1rem; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 16px 40px;
+    background: transparent; color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; font-weight: 400;
+    letter-spacing: 4px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: none; transition: border-color 0.3s, color 0.3s; text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--emerald-light); color: var(--emerald-light); }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--emerald-light); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--emerald-light); }
+  .see-all {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--emerald-light); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+    cursor: none;
+  }
+  .see-all:hover { gap: 16px; }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  }
+  .product-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: none;
+  }
+  .product-card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.7s ease;
+  }
+  .product-card:hover .product-card-bg { transform: scale(1.07); }
+  .product-card:nth-child(1) .product-card-bg { background: linear-gradient(145deg, #1f3d2a 0%, #0d2018 100%); }
+  .product-card:nth-child(2) .product-card-bg { background: linear-gradient(145deg, #2c2c2c 0%, #1a1a1a 100%); }
+  .product-card:nth-child(3) .product-card-bg { background: linear-gradient(145deg, #1a2d1f 0%, #0f1f14 100%); }
+  .product-card-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; opacity: 0.15;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .product-card:hover .product-card-icon { opacity: 0.25; transform: scale(1.1); }
+  .product-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+  }
+  .product-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 32px 28px;
+  }
+  .product-tag {
+    font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--emerald-light); margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; margin-bottom: 4px;
+  }
+  .product-price {
+    font-size: 0.75rem; letter-spacing: 2px;
+    color: rgba(255,255,255,0.6);
+  }
+  .product-card-cta {
+    position: absolute; top: 20px; right: 20px;
+    width: 44px; height: 44px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity 0.4s, transform 0.4s, background 0.3s;
+  }
+  .product-card:hover .product-card-cta {
+    opacity: 1; transform: translateY(0);
+    background: var(--emerald);
+  }
+
+  /* Marquee */
+  .marquee-section {
+    padding: 40px 0;
+    background: var(--emerald);
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 80px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic;
+    letter-spacing: 3px;
+    display: flex; align-items: center; gap: 80px;
+  }
+  .marquee-dot { font-style: normal; opacity: 0.5; font-size: 0.5rem; }
+
+  /* Testimonial */
+  .testimonial-section {
+    padding: 120px 10%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .testimonial-visual {
+    position: relative; height: 500px;
+  }
+  .testimonial-box {
+    position: absolute;
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(31,107,78,0.2);
+  }
+  .testimonial-box:nth-child(1) {
+    top: 0; left: 0; right: 15%; bottom: 20%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; opacity: 0.12;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .testimonial-box:nth-child(2) {
+    top: 60%; left: 20%; right: 0; bottom: 0;
+    padding: 28px;
+  }
+  .testimonial-stars { color: var(--emerald-light); font-size: 0.9rem; margin-bottom: 10px; }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    line-height: 1.7; color: rgba(255,255,255,0.8);
+  }
+  .testimonial-author { margin-top: 14px; font-size: 0.65rem; letter-spacing: 2px; color: var(--emerald-light); }
+  .testimonial-text .section-label { margin-bottom: 12px; }
+  .testimonial-text blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.4; margin: 24px 0 32px;
+    border-left: 2px solid var(--emerald);
+    padding-left: 28px;
+  }
+
+  /* ===== ABOUT PAGE ===== */
+  #about { background: var(--charcoal); }
+  .about-hero {
+    height: 70vh;
+    display: flex; align-items: flex-end;
+    padding: 80px 10%;
+    background: linear-gradient(135deg, #0a1a10 0%, #1a1a1a 60%, #0f2318 100%);
+    position: relative; overflow: hidden;
+  }
+  .about-hero-bg {
+    position: absolute; top: -20%; right: -5%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw; font-weight: 300;
+    color: rgba(31,107,78,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .about-hero-content { position: relative; z-index: 1; max-width: 700px; animation: heroIn 1s ease forwards; }
+  .about-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-text-block {
+    padding: 100px 80px;
+    background: var(--charcoal-mid);
+  }
+  .about-visual-block {
+    background: linear-gradient(145deg, #1a2d1f 0%, #0d1a12 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; min-height: 500px;
+  }
+  .about-visual-icon {
+    font-size: 10rem; opacity: 0.12;
+    position: absolute;
+    animation: float 8s ease-in-out infinite;
+  }
+  .about-visual-card {
+    position: relative; z-index: 1;
+    border: 1px solid rgba(31,107,78,0.3);
+    padding: 40px; max-width: 260px; text-align: center;
+    background: rgba(26,26,26,0.5);
+    backdrop-filter: blur(10px);
+  }
+  .about-visual-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300; color: var(--emerald-light);
+  }
+  .about-visual-card p { font-size: 0.7rem; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+  .body-text { font-size: 0.85rem; line-height: 2.1; color: rgba(255,255,255,0.65); margin: 24px 0; }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .value-item { border-top: 1px solid rgba(31,107,78,0.3); padding-top: 20px; }
+  .value-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 8px; }
+  .value-item p { font-size: 0.72rem; line-height: 1.9; color: rgba(255,255,255,0.5); }
+
+  .team-section { padding: 100px 10%; background: var(--charcoal); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+  .team-card { position: relative; }
+  .team-img {
+    height: 380px; position: relative; overflow: hidden; margin-bottom: 24px;
+    background: var(--charcoal-mid);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-img-icon { font-size: 6rem; opacity: 0.15; }
+  .team-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(31,107,78,0.4) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .team-card:hover .team-img::after { opacity: 1; }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 4px; }
+  .team-role { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--emerald-light); }
+
+  /* ===== SHOP PAGE ===== */
+  #shop { background: var(--charcoal); }
+  .shop-hero {
+    height: 50vh; display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, #0a1a10 0%, #1a1a1a 100%);
+    position: relative; overflow: hidden;
+  }
+  .shop-filters {
+    display: flex; align-items: center; gap: 0;
+    padding: 0 10%;
+    background: var(--charcoal-mid);
+    border-bottom: 1px solid rgba(31,107,78,0.15);
+    overflow-x: auto;
+  }
+  .filter-btn {
+    padding: 22px 32px;
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    background: none; border: none;
+    color: rgba(255,255,255,0.5);
+    cursor: none;
+    white-space: nowrap;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .filter-btn::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--emerald-light);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover { color: var(--white); }
+  .filter-btn.active::after, .filter-btn:hover::after { transform: scaleX(1); }
+
+  .shop-grid-container { padding: 60px 10%; }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .shop-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: none; background: var(--charcoal-mid);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shop-item-bg { position: absolute; inset: 0; transition: transform 0.6s ease; }
+  .shop-item:hover .shop-item-bg { transform: scale(1.05); }
+  .shop-item-icon { font-size: 5rem; opacity: 0.1; z-index: 1; transition: opacity 0.4s; }
+  .shop-item:hover .shop-item-icon { opacity: 0.18; }
+  .shop-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  }
+  .shop-item-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 24px;
+    transform: translateY(8px); transition: transform 0.4s;
+  }
+  .shop-item:hover .shop-item-info { transform: translateY(0); }
+  .shop-badge {
+    display: inline-block; padding: 4px 12px;
+    background: var(--emerald); font-size: 0.55rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .shop-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 4px; }
+  .shop-item-price { font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+  .shop-item-add {
+    position: absolute; top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    background: var(--emerald);
+    border: none; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; cursor: none;
+    opacity: 0; transform: scale(0.8);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .shop-item:hover .shop-item-add { opacity: 1; transform: scale(1); }
+
+  /* ===== CONTACT PAGE ===== */
+  #contact { background: var(--charcoal); }
+  .contact-hero {
+    height: 45vh; display: flex; align-items: center;
+    padding: 0 10%;
+    background: linear-gradient(135deg, #0a1a10 0%, #1a1a1a 70%);
+  }
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh;
+  }
+  .contact-left {
+    padding: 80px 10%;
+    background: var(--charcoal-mid);
+  }
+  .contact-right {
+    padding: 80px 10%;
+    background: linear-gradient(145deg, #0f2318 0%, #1a2d1f 100%);
+  }
+  .contact-info-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    margin-bottom: 44px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid rgba(31,107,78,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-info-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 6px; }
+  .contact-info-val { font-size: 0.85rem; line-height: 1.8; color: rgba(255,255,255,0.7); }
+
+  .form-group { margin-bottom: 28px; }
+  .form-group label { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 10px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 20px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--emerald-light); }
+  .form-group select option { background: var(--charcoal-mid); }
+  .form-group textarea { height: 140px; resize: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-success {
+    display: none; padding: 20px; margin-top: 16px;
+    background: rgba(31,107,78,0.2);
+    border: 1px solid var(--emerald);
+    font-size: 0.8rem; color: var(--emerald-light);
+    letter-spacing: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0d0d0d;
+    padding: 80px 10% 40px;
+    border-top: 1px solid rgba(31,107,78,0.15);
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; letter-spacing: 4px; margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--emerald-light); }
+  .footer-desc { font-size: 0.75rem; line-height: 2; color: rgba(255,255,255,0.4); max-width: 260px; }
+  .footer-col-title { font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 24px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 14px; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.3s; cursor: none; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-copy { font-size: 0.65rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: rgba(255,255,255,0.4);
+    text-decoration: none; transition: border-color 0.3s, color 0.3s; cursor: none;
+  }
+  .social-btn:hover { border-color: var(--emerald-light); color: var(--emerald-light); }
+
+  /* Page transition */
+  .page-transition {
+    position: fixed; inset: 0;
+    background: var(--emerald);
+    transform: scaleX(0); transform-origin: left;
+    z-index: 5000;
+    pointer-events: none;
+  }
+  .page-transition.entering {
+    animation: transIn 0.5s ease forwards;
+  }
+  .page-transition.leaving {
+    transform-origin: right;
+    animation: transOut 0.5s ease forwards;
+  }
+  @keyframes transIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes transOut {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  /* Admin Back End Panel */
+  .admin-toggle {
+    position: fixed; bottom: 30px; right: 30px; z-index: 2000;
+    width: 52px; height: 52px;
+    background: var(--emerald);
+    border: none; color: white;
+    font-size: 1.3rem; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(31,107,78,0.4);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .admin-toggle:hover { background: var(--emerald-light); transform: scale(1.1); }
+  .admin-panel {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: 380px; z-index: 1999;
+    background: #111;
+    border-left: 1px solid rgba(31,107,78,0.3);
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  .admin-panel.open { transform: translateX(0); }
+  .admin-header {
+    padding: 32px 32px 24px;
+    border-bottom: 1px solid rgba(31,107,78,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .admin-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
+  .admin-title span { color: var(--emerald-light); }
+  .admin-close {
+    background: none; border: 1px solid rgba(255,255,255,0.15);
+    width: 32px; height: 32px; color: white; font-size: 0.9rem; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.3s;
+  }
+  .admin-close:hover { border-color: var(--emerald-light); }
+  .admin-body { padding: 28px 32px; flex: 1; }
+  .admin-section-title {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--emerald-light); margin-bottom: 20px; margin-top: 32px;
+  }
+  .admin-section-title:first-child { margin-top: 0; }
+  .admin-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+  .admin-stat {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(31,107,78,0.15);
+    padding: 18px 16px;
+  }
+  .admin-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--emerald-light); }
+  .admin-stat-label { font-size: 0.6rem; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .admin-input { width: 100%; background: var(--charcoal-mid); border: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; color: white; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; outline: none; margin-bottom: 12px; cursor: text; transition: border-color 0.3s; }
+  .admin-input:focus { border-color: var(--emerald); }
+  .admin-btn { width: 100%; padding: 14px; background: var(--emerald); border: none; color: white; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; cursor: none; transition: background 0.3s; margin-bottom: 10px; }
+  .admin-btn:hover { background: var(--emerald-light); }
+  .admin-btn.outline { background: transparent; border: 1px solid rgba(255,255,255,0.15); transition: border-color 0.3s; }
+  .admin-btn.outline:hover { background: transparent; border-color: var(--emerald-light); }
+  .admin-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .admin-toggle-label { font-size: 0.75rem; color: rgba(255,255,255,0.65); }
+  .toggle-switch { width: 42px; height: 22px; background: var(--charcoal-light); border-radius: 11px; position: relative; cursor: none; transition: background 0.3s; }
+  .toggle-switch.on { background: var(--emerald); }
+  .toggle-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: left 0.3s; }
+  .toggle-switch.on::after { left: 23px; }
+  .admin-orders { margin-top: 4px; }
+  .admin-order-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .order-info p { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
+  .order-info small { font-size: 0.6rem; color: rgba(255,255,255,0.35); letter-spacing: 1px; }
+  .order-status { font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; }
+  .order-status.shipped { background: rgba(31,107,78,0.2); color: var(--emerald-light); }
+  .order-status.pending { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+  /* Responsive */
+  @media(max-width: 900px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 14px 30px; }
+    .nav-links { gap: 24px; }
+    .hero-content { padding: 0 6%; }
+    .featured-strip, .testimonial-section, .shop-grid-container, .team-section, .contact-left, .contact-right { padding-left: 6%; padding-right: 6%; }
+    .products-grid, .shop-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-section, .about-section, .contact-layout { grid-template-columns: 1fr; }
+    .testimonial-visual { height: 300px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .admin-panel { width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Page Transition Overlay -->
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">MAISON <span>É</span>LARA</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigateTo('home')" class="nav-link active" data-page="home">Home</a></li>
+    <li><a href="#" onclick="navigateTo('about')" class="nav-link" data-page="about">About</a></li>
+    <li><a href="#" onclick="navigateTo('shop')" class="nav-link" data-page="shop">Collection</a></li>
+    <li><a href="#" onclick="navigateTo('contact')" class="nav-link" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-overlay-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-bg-letter">É</div>
+    <div class="hero-side-text">Maison Élara · Paris · Est. 2012</div>
+
+    <div class="hero-content">
+      <p class="hero-tag">New Collection — Autumn Winter 2025</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Dressed</span></span>
+        <span class="line"><span>in <em>Silence</em></span></span>
+        <span class="line"><span class="outline-text">&amp; Power.</span></span>
+      </h1>
+      <p class="hero-subtitle">Where craftsmanship meets vision. Each piece is a statement — refined, intentional, and eternal.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="navigateTo('shop')">Explore Collection <span class="arrow">→</span></a>
+        <a href="#" class="btn-outline" onclick="navigateTo('about')">Our Story</a>
+      </div>
+    </div>
+
+    <div class="hero-stat-float">
+      <div class="hero-stat-item"><span class="num">240+</span><span class="lbl">Hours per piece</span></div>
+      <div class="hero-stat-item"><span class="num">50</span><span class="lbl">Units per drop</span></div>
+      <div class="hero-stat-item"><span class="num">13</span><span class="lbl">Years of craft</span></div>
+    </div>
+    <div class="hero-scroll-line">Scroll to explore</div>
+  </section>
+
+  <!-- HORIZONTAL SCROLL CARDS -->
+  <section class="reveal-section" style="padding-bottom:40px;background:var(--charcoal)">
+    <div class="section-header reveal-el">
+      <div>
+        <p class="section-label">Curated Selection</p>
+        <h2 class="section-title">Featured <em>Pieces</em></h2>
+      </div>
+      <a href="#" class="see-all" onclick="navigateTo('shop')">View All →</a>
+    </div>
+  </section>
+  <div class="h-scroll-strip" style="background:var(--charcoal);padding-left:10%">
+    <div class="h-scroll-track" id="hScrollTrack">
+      <div class="h-card reveal-el" onclick="navigateTo('shop')">
+        <div class="h-card-bg" style="background:linear-gradient(145deg,#1f3d2a,#0d2018)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.1">🧥</div>
+        <div class="h-card-overlay"></div>
+        <button class="h-card-btn">+</button>
+        <div class="h-card-content"><p class="h-card-tag">Outerwear</p><p class="h-card-name">Obsidian Coat</p><p class="h-card-price">€ 4,200</p></div>
+      </div>
+      <div class="h-card reveal-el delay-1" onclick="navigateTo('shop')">
+        <div class="h-card-bg" style="background:linear-gradient(145deg,#2c2c2c,#1a1a1a)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.1">👗</div>
+        <div class="h-card-overlay"></div>
+        <button class="h-card-btn">+</button>
+        <div class="h-card-content"><p class="h-card-tag">Evening Wear</p><p class="h-card-name">Velvet Reverie</p><p class="h-card-price">€ 6,800</p></div>
+      </div>
+      <div class="h-card reveal-el delay-2" onclick="navigateTo('shop')">
+        <div class="h-card-bg" style="background:linear-gradient(145deg,#1a2d1f,#0f1f14)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.1">👜</div>
+        <div class="h-card-overlay"></div>
+        <button class="h-card-btn">+</button>
+        <div class="h-card-content"><p class="h-card-tag">Accessories</p><p class="h-card-name">Émeraude Clutch</p><p class="h-card-price">€ 2,100</p></div>
+      </div>
+      <div class="h-card reveal-el delay-3" onclick="navigateTo('shop')">
+        <div class="h-card-bg" style="background:linear-gradient(145deg,#1a1f1a,#0f1a0f)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.1">👔</div>
+        <div class="h-card-overlay"></div>
+        <button class="h-card-btn">+</button>
+        <div class="h-card-content"><p class="h-card-tag">Ready-to-Wear</p><p class="h-card-name">Shadow Blazer</p><p class="h-card-price">€ 3,400</p></div>
+      </div>
+      <div class="h-card reveal-el delay-4" onclick="navigateTo('shop')">
+        <div class="h-card-bg" style="background:linear-gradient(145deg,#1f2a1f,#0d160d)"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.1">✨</div>
+        <div class="h-card-overlay"></div>
+        <button class="h-card-btn">+</button>
+        <div class="h-card-content"><span class="shop-badge">Limited</span><p class="h-card-name">Midnight Gown</p><p class="h-card-price">€ 9,500</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Luxury Redefined <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Maison Élara 2025 <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Crafted in Silence <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Worn by Few <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Remembered Forever <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Luxury Redefined <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Maison Élara 2025 <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Crafted in Silence <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Worn by Few <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Remembered Forever <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- BIG NUMBERS -->
+  <div class="numbers-section">
+    <div class="number-block reveal-el"><span class="big-num" data-count="13">0</span><span class="big-num-label">Years of Mastery</span></div>
+    <div class="number-block reveal-el delay-1"><span class="big-num" data-count="240">0</span><span class="big-num-label">Artisan Hours/Piece</span></div>
+    <div class="number-block reveal-el delay-2"><span class="big-num" data-count="50">0</span><span class="big-num-label">Units Per Collection</span></div>
+    <div class="number-block reveal-el delay-3"><span class="big-num" data-count="6">0</span><span class="big-num-label">Global Ateliers</span></div>
+  </div>
+
+  <!-- PARALLAX QUOTE -->
+  <div class="parallax-strip" id="parallaxStrip">
+    <div class="parallax-bg" id="parallaxBg"></div>
+    <div class="parallax-content reveal-el">
+      <p class="parallax-quote">"We don't dress you. We <em>transform</em> you."</p>
+      <p class="parallax-author">— Élara Voss, Creative Director</p>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section reveal-section" style="padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center">
+    <div class="testimonial-visual reveal-el" style="position:relative;height:500px">
+      <div class="testimonial-box" style="top:0;left:0;right:15%;bottom:20%;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.12;font-family:'Cormorant Garamond',serif">✦</div>
+      <div class="testimonial-box" style="top:60%;left:20%;right:0;bottom:0;padding:28px">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"The Obsidian Coat stopped every room I walked into. Pure sorcery."</p>
+        <p class="testimonial-author">— Sofia M., Milan</p>
+      </div>
+    </div>
+    <div class="testimonial-text reveal-el delay-2">
+      <p class="section-label">Client Stories</p>
+      <h2 class="section-title">Words from<br>our <em>Clientele</em></h2>
+      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:300;font-style:italic;line-height:1.4;margin:24px 0 32px;border-left:2px solid var(--emerald);padding-left:28px">"Maison Élara doesn't just dress you — it transforms you."</blockquote>
+      <p class="body-text">For over a decade, we've been dressing discerning individuals who refuse to settle. Our clients don't follow fashion — they define it.</p>
+      <a href="#" class="btn-primary" onclick="navigateTo('contact')">Book a Private Appointment <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <div id="home-footer"></div>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div id="about" class="page">
+  <section class="about-hero">
+    <div class="about-hero-bg">É</div>
+    <div class="about-hero-content">
+      <p class="section-label">Est. 2012 · Paris</p>
+      <h1 class="hero-title" style="font-size:clamp(3rem,6vw,7rem)">The Art of<br><em>Being Rare</em></h1>
+      <p class="hero-subtitle" style="margin-top:24px">We don't chase trends. We create the ones that matter — and leave everything else behind.</p>
+    </div>
+  </section>
+
+  <div class="about-section">
+    <div class="about-text-block">
+      <p class="section-label">Our Philosophy</p>
+      <h2 class="section-title" style="font-size:2.2rem">Luxury is not<br><em>a price tag</em></h2>
+      <p class="body-text">Maison Élara was born from a singular obsession: that true luxury is not defined by opulence, but by intention. Every seam, every fabric choice, every silhouette is deliberate.</p>
+      <p class="body-text">Founded in the heart of Paris, our atelier operates under a philosophy that refuses compromise. We create for those who understand that elegance is a language — and they're fluent.</p>
+      <div class="values-grid">
+        <div class="value-item">
+          <h4>Craftsmanship</h4>
+          <p>Every piece requires 200+ hours of skilled hand-finishing by master artisans.</p>
+        </div>
+        <div class="value-item">
+          <h4>Exclusivity</h4>
+          <p>Limited editions only. Never more than 50 units of any single design.</p>
+        </div>
+        <div class="value-item">
+          <h4>Sustainability</h4>
+          <p>Ethically sourced materials with full traceability from origin to atelier.</p>
+        </div>
+        <div class="value-item">
+          <h4>Heritage</h4>
+          <p>Rooted in Parisian haute couture tradition spanning four generations.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual-block">
+      <div class="about-visual-icon">✦</div>
+      <div class="about-visual-card">
+        <div class="num">13</div>
+        <p>Years of Atelier Excellence</p>
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid rgba(31,107,78,0.3)">
+          <div class="num">240+</div>
+          <p>Master Artisan Hours Per Piece</p>
+        </div>
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid rgba(31,107,78,0.3)">
+          <div class="num">50</div>
+          <p>Exclusive Units Per Collection</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="team-section">
+    <div class="section-header">
+      <div>
+        <p class="section-label">The Minds Behind</p>
+        <h2 class="section-title">Meet our <em>Creators</em></h2>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img"><div class="team-img-icon">👩‍🎨</div></div>
+        <p class="team-name">Élara Voss</p>
+        <p class="team-role">Creative Director & Founder</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:linear-gradient(145deg,#1a2d1f,#0d1a12)"><div class="team-img-icon">✂️</div></div>
+        <p class="team-name">Jacques Moreau</p>
+        <p class="team-role">Head of Atelier</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background:linear-gradient(145deg,#2c2c2c,#1a1a1a)"><div class="team-img-icon">🎨</div></div>
+        <p class="team-name">Amara Diallo</p>
+        <p class="team-role">Lead Textile Artisan</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:60px">
+      <a href="#" class="btn-primary" onclick="navigateTo('contact')">Work With Us <span class="arrow">→</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div id="shop" class="page">
+  <section class="shop-hero">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(31,107,78,0.15) 0%, transparent 70%)"></div>
+    <div style="position:relative;text-align:center">
+      <p class="section-label" style="margin-bottom:16px">Autumn · Winter 2025</p>
+      <h1 class="hero-title" style="font-size:clamp(3rem,7vw,8rem)">The <em>Collection</em></h1>
+    </div>
+  </section>
+
+  <div class="shop-filters">
+    <button class="filter-btn active" onclick="filterShop(this, 'all')">All Pieces</button>
+    <button class="filter-btn" onclick="filterShop(this, 'outerwear')">Outerwear</button>
+    <button class="filter-btn" onclick="filterShop(this, 'evening')">Evening Wear</button>
+    <button class="filter-btn" onclick="filterShop(this, 'accessories')">Accessories</button>
+    <button class="filter-btn" onclick="filterShop(this, 'ready')">Ready-to-Wear</button>
+  </div>
+
+  <div class="shop-grid-container">
+    <div class="shop-grid" id="shopGrid">
+      <div class="shop-item" data-cat="outerwear">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#1a2d1f,#0d2018)"></div>
+        <div class="shop-item-icon">🧥</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <span class="shop-badge">Exclusive</span>
+          <p class="shop-item-name">Obsidian Coat</p>
+          <p class="shop-item-price">€ 4,200</p>
+        </div>
+      </div>
+      <div class="shop-item" data-cat="evening">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#2c2c2c,#1a1a1a)"></div>
+        <div class="shop-item-icon">👗</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <span class="shop-badge">New</span>
+          <p class="shop-item-name">Velvet Reverie</p>
+          <p class="shop-item-price">€ 6,800</p>
+        </div>
+      </div>
+      <div class="shop-item" data-cat="accessories">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#1f3d2a,#0d2018)"></div>
+        <div class="shop-item-icon">👜</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <p class="shop-item-name">Émeraude Clutch</p>
+          <p class="shop-item-price">€ 2,100</p>
+        </div>
+      </div>
+      <div class="shop-item" data-cat="ready">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#1a1f1a,#0f1a0f)"></div>
+        <div class="shop-item-icon">👔</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <span class="shop-badge">Bestseller</span>
+          <p class="shop-item-name">Shadow Blazer</p>
+          <p class="shop-item-price">€ 3,400</p>
+        </div>
+      </div>
+      <div class="shop-item" data-cat="evening">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#1f2a1f,#0d160d)"></div>
+        <div class="shop-item-icon">✨</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <span class="shop-badge">Limited</span>
+          <p class="shop-item-name">Midnight Gown</p>
+          <p class="shop-item-price">€ 9,500</p>
+        </div>
+      </div>
+      <div class="shop-item" data-cat="outerwear">
+        <div class="shop-item-bg" style="background:linear-gradient(145deg,#2c1f1f,#1a0f0f)"></div>
+        <div class="shop-item-icon">🧣</div>
+        <div class="shop-item-overlay"></div>
+        <button class="shop-item-add">+</button>
+        <div class="shop-item-info">
+          <p class="shop-item-name">Noir Wrap</p>
+          <p class="shop-item-price">€ 1,800</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:0 0 80px">
+    <a href="#" class="btn-outline" onclick="navigateTo('contact')">Request a Private Fitting →</a>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div id="contact" class="page">
+  <section class="contact-hero">
+    <div>
+      <p class="section-label" style="margin-bottom:16px">Get in Touch</p>
+      <h1 class="hero-title" style="font-size:clamp(3rem,6vw,7rem)">Let's Create<br><em>Together</em></h1>
+    </div>
+  </section>
+
+  <div class="contact-layout">
+    <div class="contact-left">
+      <p class="section-label" style="margin-bottom:32px">Our Details</p>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <p class="contact-info-label">Atelier</p>
+          <p class="contact-info-val">12 Rue du Faubourg Saint-Honoré<br>75008 Paris, France</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="contact-info-label">Phone</p>
+          <p class="contact-info-val">+33 1 42 56 78 90</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <p class="contact-info-label">Email</p>
+          <p class="contact-info-val">atelier@maisonelara.com</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <p class="contact-info-label">Hours</p>
+          <p class="contact-info-val">Mon – Sat: 10:00 – 19:00<br>Private appointments available</p>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding:32px;border:1px solid rgba(31,107,78,0.25)">
+        <p class="product-tag" style="margin-bottom:12px">Exclusive Access</p>
+        <p class="body-text" style="margin:0;font-size:0.8rem">Maison Élara clients receive priority access to new collections, private events, and bespoke services.</p>
+      </div>
+    </div>
+    <div class="contact-right">
+      <p class="section-label" style="margin-bottom:32px">Send a Message</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Élara" id="fname">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Voss" id="lname">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@domain.com" id="femail">
+      </div>
+      <div class="form-group">
+        <label>Inquiry Type</label>
+        <select id="ftype">
+          <option>Private Fitting Appointment</option>
+          <option>Bespoke Commission</option>
+          <option>Press & Media</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell us how we can assist you..." id="fmsg"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitForm()">Send Message <span class="arrow">→</span></button>
+      <div class="form-success" id="formSuccess">✦ &nbsp; Your message has been received. We'll be in touch within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (rendered into pages) -->
+<footer id="mainFooter">
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">MAISON <span>É</span>LARA</p>
+      <p class="footer-desc">Haute couture for those who live above the noise. Crafted in Paris since 2012.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+        <li><a href="#" onclick="navigateTo('about')">About</a></li>
+        <li><a href="#" onclick="navigateTo('shop')">Collection</a></li>
+        <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#">Bespoke Commissions</a></li>
+        <li><a href="#">Private Fittings</a></li>
+        <li><a href="#">Alterations</a></li>
+        <li><a href="#">Gift Concierge</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Legal</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Maison Élara. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bird mascot -->
+<div id="bird">
+  <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body -->
+    <ellipse cx="42" cy="46" rx="18" ry="13" fill="#1f6b4e"/>
+    <!-- Head -->
+    <circle cx="28" cy="36" r="11" fill="#2d9e74"/>
+    <!-- Eye -->
+    <circle cx="24" cy="33" r="3" fill="#0a1a10"/>
+    <circle cx="23" cy="32" r="1" fill="white"/>
+    <!-- Beak -->
+    <polygon points="16,36 10,38 16,40" fill="#c9a84c"/>
+    <!-- Wing top -->
+    <ellipse cx="50" cy="38" rx="14" ry="7" fill="#1a5a3e" transform="rotate(-15,50,38)" id="birdWingTop"/>
+    <!-- Wing bottom -->
+    <ellipse cx="50" cy="50" rx="12" ry="5" fill="#245c40" transform="rotate(10,50,50)" id="birdWingBot"/>
+    <!-- Tail -->
+    <polygon points="58,46 70,40 70,52" fill="#1a5a3e"/>
+    <!-- Belly -->
+    <ellipse cx="36" cy="50" rx="10" ry="7" fill="#3db87a" opacity="0.4"/>
+    <!-- Feet -->
+    <line x1="38" y1="58" x2="34" y2="66" stroke="#c9a84c" stroke-width="2"/>
+    <line x1="44" y1="58" x2="40" y2="66" stroke="#c9a84c" stroke-width="2"/>
+    <line x1="34" y1="66" x2="30" y2="66" stroke="#c9a84c" stroke-width="2"/>
+    <line x1="40" y1="66" x2="36" y2="66" stroke="#c9a84c" stroke-width="2"/>
+  </svg>
+</div>
+<div class="bird-speech" id="birdSpeech">Bonjour! 🌿</div>
+
+<!-- Admin Toggle -->
+<button class="admin-toggle" onclick="toggleAdmin()" title="Admin Panel">⚙</button>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <div class="admin-title">Admin <span>Panel</span></div>
+    <button class="admin-close" onclick="toggleAdmin()">✕</button>
+  </div>
+  <div class="admin-body">
+    <p class="admin-section-title">Dashboard Overview</p>
+    <div class="admin-stat-grid">
+      <div class="admin-stat"><div class="admin-stat-num">€ 84k</div><div class="admin-stat-label">Revenue (MTD)</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">12</div><div class="admin-stat-label">Orders Pending</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">847</div><div class="admin-stat-label">Visitors Today</div></div>
+      <div class="admin-stat"><div class="admin-stat-num">6</div><div class="admin-stat-label">New Inquiries</div></div>
+    </div>
+
+    <p class="admin-section-title">Add New Product</p>
+    <input class="admin-input" placeholder="Product Name" type="text">
+    <input class="admin-input" placeholder="Price (€)" type="text">
+    <input class="admin-input" placeholder="Category" type="text">
+    <button class="admin-btn">+ Add to Collection</button>
+
+    <p class="admin-section-title">Site Settings</p>
+    <div class="admin-toggle-row">
+      <span class="admin-toggle-label">Maintenance Mode</span>
+      <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+    </div>
+    <div class="admin-toggle-row">
+      <span class="admin-toggle-label">Show New Arrivals Banner</span>
+      <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+    </div>
+    <div class="admin-toggle-row">
+      <span class="admin-toggle-label">Accept Online Inquiries</span>
+      <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+    </div>
+    <div class="admin-toggle-row">
+      <span class="admin-toggle-label">Private Client Mode</span>
+      <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+    </div>
+
+    <p class="admin-section-title">Recent Orders</p>
+    <div class="admin-orders">
+      <div class="admin-order-item">
+        <div class="order-info"><p>Obsidian Coat × 1</p><small>Sofia M. · Milan</small></div>
+        <span class="order-status shipped">Shipped</span>
+      </div>
+      <div class="admin-order-item">
+        <div class="order-info"><p>Midnight Gown × 1</p><small>Amara K. · London</small></div>
+        <span class="order-status pending">Pending</span>
+      </div>
+      <div class="admin-order-item">
+        <div class="order-info"><p>Émeraude Clutch × 2</p><small>Chen L. · Shanghai</small></div>
+        <span class="order-status shipped">Shipped</span>
+      </div>
+    </div>
+
+    <div style="margin-top:32px">
+      <button class="admin-btn outline">Export Report</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== CUSTOM CURSOR =====
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx-5+'px'; cursor.style.top = my-5+'px'; });
+  (function animRing(){rx+=(mx-rx-18)*0.15;ry+=(my-ry-18)*0.15;cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';requestAnimationFrame(animRing);})();
+  document.addEventListener('mousedown',()=>{cursor.style.transform='scale(2)';cursorRing.style.transform='scale(0.6)';});
+  document.addEventListener('mouseup',()=>{cursor.style.transform='scale(1)';cursorRing.style.transform='scale(1)';});
+
+  // ===== NAV SCROLL =====
+  window.addEventListener('scroll',()=>{ document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50); });
+
+  // ===== PAGE NAVIGATION =====
+  let currentPage = 'home';
+  function navigateTo(page) {
+    if(page===currentPage) return;
+    const trans = document.getElementById('pageTransition');
+    trans.className = 'page-transition entering';
+    setTimeout(()=>{
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      document.getElementById(page).appendChild(document.getElementById('mainFooter'));
+      document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
+      currentPage = page;
+      window.scrollTo(0,0);
+      trans.className = 'page-transition leaving';
+      setTimeout(()=>{ trans.className='page-transition'; triggerReveal(); }, 500);
+    },500);
+    birdSay(birdMessages[page]);
+    return false;
+  }
+  document.getElementById('home-footer').replaceWith(document.getElementById('mainFooter'));
+
+  // ===== BIRD =====
+  const bird = document.getElementById('bird');
+  const birdSpeech = document.getElementById('birdSpeech');
+  let birdX = 200, birdY = 200;
+  let birdTargetX = 200, birdTargetY = 200;
+  let birdFlap = 0, birdSpeechTimer = null;
+  let birdFlipped = false;
+  const birdMessages = {
+    home: "Welcome, darling! ✨",
+    about: "Such an elegant story! 🌿",
+    shop: "Ooh, lovely pieces! 💚",
+    contact: "Say bonjour! 💌"
+  };
+  const birdIdlePhrases = [
+    "C'est magnifique! ✨","So chic! 🌿","Oh là là! 💚","I love fashion! 🎀","Très élégant! ✦","You look wonderful! 💎","Follow me! 🐦"
+  ];
+
+  document.addEventListener('mousemove', e => {
+    birdTargetX = e.clientX - 30;
+    birdTargetY = e.clientY - 70;
+  });
+
+  function birdSay(msg, duration=3000) {
+    birdSpeech.textContent = msg;
+    birdSpeech.classList.add('show');
+    if(birdSpeechTimer) clearTimeout(birdSpeechTimer);
+    birdSpeechTimer = setTimeout(()=>birdSpeech.classList.remove('show'), duration);
+  }
+
+  let idleTimer = 0;
+  (function animBird(){
+    const dx = birdTargetX - birdX;
+    const dy = birdTargetY - birdY;
+    const dist = Math.sqrt(dx*dx+dy*dy);
+    const speed = Math.min(0.09 + dist*0.0003, 0.14);
+    birdX += dx * speed;
+    birdY += dy * speed;
+    bird.style.left = birdX+'px';
+    bird.style.top = birdY+'px';
+
+    // Flip bird based on direction
+    if(dx < -2) { bird.style.transform='scaleX(-1)'; birdFlipped=true; }
+    else if(dx > 2) { bird.style.transform='scaleX(1)'; birdFlipped=false; }
+
+    // Wing flap animation
+    birdFlap += 0.18;
+    const wingTop = document.getElementById('birdWingTop');
+    const wingBot = document.getElementById('birdWingBot');
+    if(wingTop && wingBot) {
+      const flapAmt = dist > 10 ? Math.sin(birdFlap)*8 : Math.sin(birdFlap*0.4)*3;
+      wingTop.setAttribute('transform',`rotate(${-15+flapAmt},50,38)`);
+      wingBot.setAttribute('transform',`rotate(${10-flapAmt},50,50)`);
+    }
+
+    // Position speech bubble
+    birdSpeech.style.left = (birdX + (birdFlipped ? -180 : 65))+'px';
+    birdSpeech.style.top = (birdY - 5)+'px';
+
+    // Idle chirp
+    idleTimer++;
+    if(idleTimer > 300) {
+      idleTimer = 0;
+      if(Math.random() < 0.4) birdSay(birdIdlePhrases[Math.floor(Math.random()*birdIdlePhrases.length)], 2500);
+    }
+    requestAnimationFrame(animBird);
+  })();
+
+  // Bird says hello on load
+  setTimeout(()=>birdSay("Bonjour! 🌿", 3000), 1500);
+
+  // ===== HERO CANVAS PARTICLES =====
+  const canvas = document.getElementById('heroCanvas');
+  if(canvas) {
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas(){ canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight; }
+    resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor(){
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.size = Math.random()*2+0.5;
+        this.speedX = (Math.random()-0.5)*0.4;
+        this.speedY = (Math.random()-0.5)*0.4;
+        this.opacity = Math.random()*0.5+0.1;
+        this.color = Math.random()>0.5 ? '45,158,116' : '255,255,255';
+      }
+      update(){ this.x+=this.speedX; this.y+=this.speedY; if(this.x<0||this.x>canvas.width) this.speedX*=-1; if(this.y<0||this.y>canvas.height) this.speedY*=-1; }
+      draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=`rgba(${this.color},${this.opacity})`; ctx.fill(); }
+    }
+
+    for(let i=0;i<140;i++) particles.push(new Particle());
+
+    function animParticles(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{ p.update(); p.draw(); });
+      // Connect nearby particles
+      for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+          const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+          const d=Math.sqrt(dx*dx+dy*dy);
+          if(d<100){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(45,158,116,${0.08*(1-d/100)})`; ctx.lineWidth=0.5; ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+  }
+
+  // ===== SCROLL REVEAL =====
+  function triggerReveal(){
+    const els = document.querySelectorAll('.reveal-el');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.15});
+    els.forEach(el=>{ el.classList.remove('visible'); obs.observe(el); });
+  }
+  triggerReveal();
+
+  // ===== PARALLAX =====
+  window.addEventListener('scroll',()=>{
+    const pb = document.getElementById('parallaxBg');
+    const ps = document.getElementById('parallaxStrip');
+    if(pb && ps){
+      const rect = ps.getBoundingClientRect();
+      const pct = rect.top/window.innerHeight;
+      pb.style.transform = `translateY(${pct*60}px)`;
+    }
+  });
+
+  // ===== COUNT-UP NUMBERS =====
+  function startCountUp(){
+    document.querySelectorAll('.big-num[data-count]').forEach(el=>{
+      const target=+el.dataset.count, dur=1800, start=Date.now();
+      const tick=()=>{ const t=Math.min((Date.now()-start)/dur,1); el.textContent=Math.floor(t*target*(t<1?1:1)); if(t<1) requestAnimationFrame(tick); else el.textContent=target+(target>=240?'+':''); };
+      tick();
+    });
+  }
+  const numObs = new IntersectionObserver(e=>{ if(e[0].isIntersecting){startCountUp();numObs.disconnect();} },{threshold:0.3});
+  const numSec = document.querySelector('.numbers-section');
+  if(numSec) numObs.observe(numSec);
+
+  // ===== SHOP FILTER =====
+  function filterShop(btn,cat){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.shop-item').forEach(item=>{ item.style.display=(cat==='all'||item.dataset.cat===cat)?'flex':'none'; });
+  }
+
+  // ===== CONTACT FORM =====
+  function submitForm(){
+    const name=document.getElementById('fname').value, email=document.getElementById('femail').value;
+    if(!name||!email){alert('Please fill in your name and email.');return;}
+    document.getElementById('formSuccess').style.display='block';
+    ['fname','lname','femail','fmsg'].forEach(id=>document.getElementById(id).value='');
+    birdSay("Message sent! Merci! 💌", 3000);
+    setTimeout(()=>document.getElementById('formSuccess').style.display='none',5000);
+  }
+
+  // ===== ADMIN PANEL =====
+  function toggleAdmin(){ document.getElementById('adminPanel').classList.toggle('open'); }
+</script>
+</body>
+</html>
